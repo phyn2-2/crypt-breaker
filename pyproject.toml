@@ -1,0 +1,40 @@
+[tool.poetry]
+name = "cryptbreaker"
+version = "1.0.0"
+description = "Dangerous looking (but ethical) password analsis toolkit"
+authors = ["Baphyn Magero <baphynmeshack85@gmail.com>"]
+readme = "README.md"
+license = "MIT"
+packages = [{include = "cryptbreaker"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+typer = {extras = ["all"], version = "^0.12"}
+rich = "^13.7"
+tqdm = "^4.66"
+passlib = "^1.7"  # for hash verification
+bcrypt = "^4.1"  # for bcrypt support
+sqlmodel = "^0.0.18"
+fastapi = "^0.111"
+uvicorn = "^0.29"
+jinja2 = "^3.1"
+python-multipart = "^0.0.9"
+requests = "^2.31"
+# Optional extras for advanced features
+transformers = {version = "^4.40", optional = true}
+torch = {version = "^2.2", optional = true}
+
+[tool.poetry.extras]
+ai = ["transformers", "torch"]
+
+[tool.poetry.scripts]
+frangitor-arcanorum = "cryptbreaker.cli:app"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4"
+black = "^24.0"
+ruff = "^0.3"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
