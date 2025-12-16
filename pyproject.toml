@@ -9,11 +9,10 @@ packages = [{include = "cryptbreaker"}]
 
 [tool.poetry.dependencies]
 python = "^3.11"
-typer = {extras = ["all"], version = "^0.12"}
 rich = "^13.7"
 tqdm = "^4.66"
 passlib = "^1.7"  # for hash verification
-bcrypt = "^4.1"  # for bcrypt support
+bcrypt = "<4"  # for bcrypt support
 sqlmodel = "^0.0.18"
 fastapi = "^0.111"
 uvicorn = "^0.29"
@@ -23,12 +22,13 @@ requests = "^2.31"
 # Optional extras for advanced features
 transformers = {version = "^4.40", optional = true}
 torch = {version = "^2.2", optional = true}
+typer = "^0.13"
 
 [tool.poetry.extras]
 ai = ["transformers", "torch"]
 
 [tool.poetry.scripts]
-frangitor-arcanorum = "cryptbreaker.cli:app"
+crypt-breaker = "cryptbreaker.cli:app"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^7.4"
